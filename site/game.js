@@ -591,7 +591,7 @@ const viewBtn=()=>{$('view').setAttribute('aria-pressed',back);$('view').setAttr
 function fitAim(){const v=back?VIEW.back:VIEW.front;aim(v.t,dirOf(v.a,v.el,dirV),v.d*1.17);}
 function fit(){
   const W=innerWidth,H=innerHeight;const q=Math.min(quality===2?2:1.25,devicePixelRatio||1);R.setPixelRatio(q);R.setSize(W,H,false);if(fxOn())FX.size(W*q|0,H*q|0);if(!L)return;
-  const at=q=>document.querySelector(q).getBoundingClientRect(),top=inMenu?at('#home h2').bottom+4:at('.goal').bottom+8,bot=inMenu?H-at('#m-play').top+16:H-at('.bar:not([hidden])').top+44;hud=[top,bot];
+  const at=q=>document.querySelector(q).getBoundingClientRect(),wide=inMenu&&innerWidth>=900&&innerHeight>560,sx=wide?.3:0,fw=wide?W*.56:W-28,top=wide?30:inMenu?at('#home h2').bottom+4:at('.goal').bottom+8,bot=wide?30:inMenu?H-at('#m-play').top+16:H-at('.bar:not([hidden])').top+44;hud=[top,bot];
   cam.aspect=W/H;cam.near=4;cam.far=110;cam.updateProjectionMatrix();const tan=Math.tan(cam.fov*Math.PI/360),pts=[];
   for(let i=0;i<L.N;i++)if(L.ok[i])for(const[a,b]of[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]]){pts.push([cx(i)+a,-.4,cz(i)+b]);pts.push([cx(i)+a*.8,.85,cz(i)+b*.8]);}
   let lo=1,hi=0;
@@ -599,8 +599,8 @@ function fit(){
     const dir=dirOf(v.a,v.el),t=new T.Vector3((L.W-1)/2,0,(L.H-1)/2),rt=new T.Vector3().crossVectors(Y,dir).normalize(),up=new T.Vector3().crossVectors(dir,rt);let d=20;
     for(let k=0;k<8;k++){
       aim(t,dir,d);let a=9,b=-9,c=9,e=-9;for(const p of pts){vv.set(...p).project(cam);a=Math.min(a,vv.x);b=Math.max(b,vv.x);c=Math.min(c,vv.y);e=Math.max(e,vv.y);}
-      t.addScaledVector(rt,(a+b)/2*tan*d*cam.aspect).addScaledVector(up,((c+e)/2-(bot-top)/H)*tan*d);
-      d=Math.max(17,d*Math.max((b-a)/2/((W-28)/W),(e-c)/2/((H-top-bot)/H)));
+      t.addScaledVector(rt,((a+b)/2-sx)*tan*d*cam.aspect).addScaledVector(up,((c+e)/2-(bot-top)/H)*tan*d);
+      d=Math.max(17,d*Math.max((b-a)/2/(fw/W),(e-c)/2/((H-top-bot)/H)));
     }
     v.d=d;v.t=t;aim(t,dir,d);lo=1;hi=0;for(const p of pts){const y=vv.set(...p).project(cam).y/2+.5;lo=Math.min(lo,y);hi=Math.max(hi,y);}
   }

@@ -102,6 +102,7 @@ body.home>header,body.home>footer,body.home>#info{visibility:hidden}
 #m-shop i{font-style:normal;background:#4a2c1c;color:#ffe08a;border-radius:11px;padding:1px 10px;font-size:16px}
 #m-learn.new{background:#ffcb45;--s:var(--sun);--e:var(--sunE)}#m-learn.new::after{content:"Start here";position:absolute;top:-12px;right:-4px;background:#4a2c1c;color:#fff3d9;font-size:14px;line-height:1;padding:6px 10px;border-radius:12px}
 #m-acct{grid-column:1/-1;min-height:50px!important;font-size:16px!important}#m-acct span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(min-width:900px) and (min-height:561px){#home{align-items:flex-start;justify-content:center;gap:34px;padding-left:max(40px,8vw);text-align:left}.logo{font-size:clamp(76px,8vw,112px)}}
 @media(max-height:560px){#home{padding-top:14px}.logo br{display:none}.logo{font-size:44px}#home nav{grid-template-columns:repeat(4,minmax(0,1fr));max-width:680px}}
 </style>
 <div id="home" hidden><h2 class="logo">Dicey<br>puzzle</h2><nav aria-label="Main menu"><button id="m-play"></button><button id="m-levels"></button><button id="m-learn"></button><button id="m-shop"></button><button id="m-set"></button><button id="m-acct" hidden></button></nav></div>
